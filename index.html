@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Swapsy</title>
+<meta name="claude:search" content="Swapsy is the home page of a cute trading site. A centered title sits on top, then a profile card with an avatar and nickname, then two buttons: a working mini Calculator and a Trades list. Milky, matte pastel colors with soft rounded boxes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Onest:wght@400;500;600&display=swap">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --r:20px;
+  --veil:rgba(238,243,248,.62);
+  --bg:#eef3f8; --surface:#f9fbfd; --surface2:#e2eaf3; --line:#d3deeb;
+  --text:#4b5870; --muted:#8a96ab; --accent:#a9c8ee; --warm:#f6d3a8; --warm-ink:#4f77ab; --win:#a5d6b6; --win-ink:#3d8a5c; --lose:#e8a5b6; --lose-ink:#b5586f;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#232a38; --surface:#2d3547; --surface2:#384157; --line:#475069;
+  --text:#e8edf6; --muted:#a3adc2; --accent:#8fb4e0; --warm:#f0cfa6; --warm-ink:#a9c8ee; --win:#7fbf98; --win-ink:#a6dcb9; --lose:#e8a9bb; --lose-ink:#f2b8c6; --veil:rgba(35,42,56,.78); color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Onest,system-ui,sans-serif;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(var(--veil),var(--veil)),url("data:image/jpeg;base64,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") center/cover no-repeat}
+.wrap{max-width:560px;margin:0 auto;padding:28px 20px 48px}
+header{position:relative;text-align:center;border-bottom:2px solid var(--line);padding-bottom:12px;margin-bottom:24px}
+h1{font-family:Nunito,sans-serif;font-weight:800;font-size:22px;letter-spacing:.03em;margin:0;line-height:1.2}
+.profile{display:flex;align-items:center;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.avatar{flex:none;width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--warm),var(--accent));display:grid;place-items:center;font-family:Nunito,sans-serif;font-weight:800;font-size:28px;color:#4b5870;border:3px solid var(--bg);outline:2px solid var(--accent)}
+.nick{font-family:Nunito,sans-serif;font-weight:700;font-size:20px;color:var(--text)}
+.signin{font:inherit;font-size:14px;font-weight:600;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:7px 16px;position:absolute;right:0;top:-5px;cursor:pointer;transition:background .2s,border-color .2s}
+.signin:hover{background:var(--surface2);border-color:var(--accent)}
+.signin{min-width:86px}
+.auth{position:fixed;overscroll-behavior:contain;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 69px);bottom:0;overflow-y:auto;z-index:5;text-align:left;background:var(--surface);border:1px solid var(--line);border-width:1px 0 0;border-radius:var(--r) var(--r) 0 0;padding:22px 22px calc(22px + env(safe-area-inset-bottom,0px));box-shadow:0 12px 32px rgba(75,88,112,.14)}
+html.lock{overflow:hidden}
+.auth h2{font-family:Nunito,sans-serif;font-weight:800;font-size:18px;margin:0 0 10px}
+.auth p{color:var(--muted);margin:0}
+.signin:focus-visible{outline:3px solid var(--warm-ink);outline-offset:2px;border-radius:6px}
+.hint{color:var(--muted);font-size:13px;margin-top:6px}
+.menu{display:grid;gap:16px;margin-top:22px}
+.btn{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;font:inherit;font-weight:600;font-size:18px;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;cursor:pointer;transition:background .2s,border-color .2s}
+.btn small{font-weight:400;color:var(--muted);font-size:13px}
+.btn:hover{background:var(--surface2);border-color:var(--accent)}
+.btn:focus-visible,.key:focus-visible,.nick:focus-visible,.back:focus-visible,.theme:focus-visible{outline:3px solid var(--warm-ink);outline-offset:2px}
+.btn[aria-current="true"]{border-color:var(--warm)}
+.panel{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.panel[hidden]{display:none}
+.panel h2{font-family:Nunito,sans-serif;font-weight:800;font-size:18px;margin:0 0 14px}
+.lbl{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}
+.sel{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+.side{margin-top:14px;background:var(--surface2);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.side h3{font-family:Nunito,sans-serif;font-weight:800;font-size:16px;margin:12px 0 0}
+.add{display:flex;gap:8px;margin-top:12px}
+.add .sel{flex:1;min-width:0}
+.addbtn,.clear{font:inherit;font-weight:600;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 18px;cursor:pointer;transition:background .2s,border-color .2s}
+.addbtn:hover,.clear:hover{background:var(--surface2);border-color:var(--accent)}
+.addbtn:focus-visible,.clear:focus-visible,.q:focus-visible,.sel:focus-visible{outline:3px solid var(--warm-ink);outline-offset:2px}
+.total{margin:0 0 10px;font-weight:700}
+.verdict{margin-top:14px;border-radius:var(--r);padding:16px;text-align:center;font-family:Nunito,sans-serif;font-weight:800;font-size:18px;background:var(--surface2);border:1px solid var(--line)}
+.verdict.win{border-color:var(--win);background:color-mix(in srgb,var(--win) 30%,var(--surface))}
+.verdict.lose{border-color:var(--lose);background:color-mix(in srgb,var(--lose) 30%,var(--surface))}
+.verdict.lose .vt{color:var(--lose-ink)}
+.clear{margin-top:14px;width:100%}
+.side h3{display:flex;justify-content:space-between;align-items:baseline}
+.cnt{font-family:Onest,sans-serif;font-weight:500;font-size:13px;color:var(--muted)}
+.gridwrap{display:flex;gap:8px}
+.grid{flex:1;min-width:0;scrollbar-width:none;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:64px;gap:8px;max-height:142px;overflow-y:auto;overscroll-behavior:contain;padding:3px}
+.grid::-webkit-scrollbar{display:none}
+.sbar{flex:none;position:relative;width:16px;background:var(--surface);border:1px solid var(--line);border-radius:999px}
+.thumb{position:absolute;left:2px;right:2px;top:2px;min-height:28px;background:var(--accent);border-radius:999px;cursor:grab;touch-action:none}
+.thumb:active{cursor:grabbing}
+.slot{height:64px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px;min-width:0;font:inherit}
+.slot.empty{border:1.5px dashed var(--line);background:transparent}
+.slot.full{border:1px solid var(--accent);background:var(--surface);color:var(--text);cursor:pointer;transition:background .2s}
+.slot.full:hover{background:var(--surface2)}
+.slot.full:focus-visible{outline:3px solid var(--warm-ink);outline-offset:2px}
+.sn{font-size:12px;font-weight:600;line-height:1.2;text-align:center;overflow:hidden;max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.sv{font-size:12px;color:var(--muted)}
+.vt{font-family:Nunito,sans-serif;font-weight:800;font-size:40px;letter-spacing:.06em;line-height:1.1}
+.vs{font-family:Onest,sans-serif;font-weight:500;font-size:14px;color:var(--muted);margin-top:4px}
+.verdict.idle .vt{color:var(--muted)}
+.verdict.win .vt{color:var(--win-ink)}
+.addbtn:disabled{opacity:.45;cursor:not-allowed}
+.slot.plus{border:1.5px dashed var(--accent);background:var(--surface);color:var(--warm-ink);font-size:28px;font-weight:600;cursor:pointer;transition:background .2s}
+.slot.plus:hover{background:var(--surface2)}
+.slot.plus:focus-visible,.pclose:focus-visible,.pitem:focus-visible{outline:3px solid var(--warm-ink);outline-offset:2px}
+.picker{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:rgba(75,88,112,.28)}
+.picker[hidden]{display:none}
+.picker-box{width:min(420px,100%);max-height:80vh;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:0 12px 32px rgba(75,88,112,.2)}
+.picker-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.picker-head h2{font-family:Nunito,sans-serif;font-weight:800;font-size:18px;margin:0}
+.pclose{font:inherit;font-weight:600;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:6px 14px;cursor:pointer}
+.pclose:hover,.pitem:hover{background:var(--surface2);border-color:var(--accent)}
+.picker-list{overflow-y:auto;display:grid;gap:8px}
+.pitem{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;cursor:pointer}
+.pn{font-weight:600}
+.pv{color:var(--muted);font-size:14px;white-space:nowrap}
+.trade{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.trade:last-child{border:0}
+.trade b{font-weight:600}
+.trade span{color:var(--muted);font-size:14px}
+.empty{color:var(--muted);margin:0}
+.theme{margin-top:28px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:var(--r);padding:8px 16px;font:inherit;font-size:13px;cursor:pointer}
+
+.rtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.rtab{font:inherit;font-size:12px;font-weight:600;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer}
+.rtab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#2f3b52}
+.psearch{width:100%;margin-bottom:10px}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.pcard .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.rar{font-size:11px;color:var(--muted)}
+.vbtns{display:flex;gap:6px;margin-top:8px}
+.vb{width:34px;height:30px;font:inherit;font-weight:800;font-size:13px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--muted);cursor:pointer}
+.vb[aria-pressed="true"]{color:#fff;border-color:transparent}
+.vb.R[aria-pressed="true"]{background:#e8768f}
+.vb.F[aria-pressed="true"]{background:#5aa9e6}
+.vb.N[aria-pressed="true"]{background:#8fd16f;color:#2c4a1c}
+.vb.M[aria-pressed="true"]{background:#9b5de5}
+.addp{margin-left:auto;font:inherit;font-weight:600;font-size:13px;color:var(--text);background:var(--surface);border:1px solid var(--accent);border-radius:12px;padding:0 12px;cursor:pointer}
+.tags{font-size:10px;font-weight:800;letter-spacing:.04em;color:var(--warm-ink)}
+.fileb{font-size:12px;color:var(--muted);margin-top:10px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>Swapsy</h1><button class="signin" id="signin" type="button" aria-expanded="false" aria-controls="auth">Sign in</button>
+    <section class="auth" id="auth" hidden aria-label="Sign in"><h2>Welcome</h2><p>Registration form coming soon.</p></section></header>
+
+  <section class="profile" aria-label="Profile">
+    <div class="avatar" id="ava">U</div>
+    <div style="flex:1;min-width:0">
+      <div class="nick" id="nick">User</div>
+    </div>
+  </section>
+
+  <nav class="menu" aria-label="Sections">
+    <button class="btn" data-open="calc">Calculator <small>work out a deal</small></button>
+    <button class="btn" data-open="trades">Trades <small>your swaps</small></button>
+  </nav>
+
+  <section class="panel" id="calc" hidden>
+    <h2>Trade calculator</h2>
+    <label class="lbl" for="cur">Compare in</label>
+    <select class="sel" id="cur"></select>
+    <div class="side" data-side="give">
+      <div class="total"></div>
+      <div class="gridwrap"><div class="grid"></div><div class="sbar"><div class="thumb"></div></div></div>
+      <h3>You give <span class="cnt"></span></h3>
+    </div>
+    <div class="side" data-side="get">
+      <div class="total"></div>
+      <div class="gridwrap"><div class="grid"></div><div class="sbar"><div class="thumb"></div></div></div>
+      <h3>You get <span class="cnt"></span></h3>
+    </div>
+    <div class="verdict" id="verdict" aria-live="polite"></div>
+    <button class="clear" id="clear" type="button">Clear trade</button>
+  </section>
+
+  <section class="panel" id="trades" hidden>
+    <h2>Trades</h2>
+    <p class="empty">No trades yet. Your swaps will show up here.</p>
+  </section>
+
+  <button class="theme" id="theme">Switch theme</button>
+</div>
+
+<div class="picker" id="picker" hidden>
+  <div class="picker-box" role="dialog" aria-modal="true" aria-label="Choose an item">
+    <div class="picker-head"><h2>Choose a pet</h2><button class="pclose" id="pickclose" type="button" aria-label="Close">✕</button></div>
+    <input class="sel psearch" id="psearch" type="search" placeholder="Search pets" aria-label="Search pets"><div class="rtabs" id="rtabs"></div><div class="picker-list" id="picklist"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var sb=document.getElementById('signin'), auth=document.getElementById('auth');
+  function toggleAuth(open){if(open){window.scrollTo(0,0);}document.documentElement.classList.toggle('lock',open);auth.hidden=!open;sb.textContent=open?'✕':'Sign in';sb.setAttribute('aria-expanded',String(open));sb.setAttribute('aria-label',open?'Close':'Sign in');}
+  sb.addEventListener('click',function(){toggleAuth(auth.hidden);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!auth.hidden)toggleAuth(false);});
+
+  var btns=document.querySelectorAll('[data-open]');
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var id=b.getAttribute('data-open'), wasOpen=!document.getElementById(id).hidden;
+      ['calc','trades'].forEach(function(p){document.getElementById(p).hidden=(wasOpen||p!==id);});
+      btns.forEach(function(x){x.removeAttribute('aria-current');});
+      if(!wasOpen){b.setAttribute('aria-current','true');}
+    });
+  });
+
+  var CURRENCIES=[{id:'coins',label:'Ride Pots'}];
+  var PETS=[["Dog","Common"],["Cat","Common"],["Bunny","Common"],["Bee","Common"],["Chick","Common"],["Pig","Common"],["Sheep","Common"],["Cow","Common"],["Duck","Common"],["Goat","Common"],["Horse","Common"],["Hamster","Common"],["Mouse","Common"],["Frog","Common"],["Turtle","Common"],["Rabbit","Common"],["Squirrel","Common"],["Raccoon","Common"],["Snail","Common"],["Hedgehog","Common"],["Pigeon","Common"],["Crow","Common"],["Robin","Common"],["Parrot Chick","Common"],["Crocodile Egg Dog","Common"],["Ladybug","Uncommon"],["Kangaroo","Uncommon"],["Deer","Uncommon"],["Elephant","Uncommon"],["Monkey","Uncommon"],["Owl","Uncommon"],["Skunk","Uncommon"],["Lion","Uncommon"],["Panda","Uncommon"],["Penguin","Uncommon"],["Giraffe","Uncommon"],["Camel","Uncommon"],["Zebra","Uncommon"],["Hippo","Uncommon"],["Tiger","Uncommon"],["Koala","Uncommon"],["Polar Bear","Uncommon"],["Shiba Inu","Uncommon"],["Fennec Fox","Uncommon"],["Wolf","Uncommon"],["Seal","Uncommon"],["Lamb","Uncommon"],["Dalmatian","Uncommon"],["Mini Pig","Uncommon"],["Flamingo","Rare"],["Sloth","Rare"],["Narwhal","Rare"],["Ant","Rare"],["Hyena","Rare"],["Jaguar","Rare"],["Peacock","Rare"],["Crocodile","Rare"],["Rhino","Rare"],["Lynx","Rare"],["Mole","Rare"],["Platypus","Rare"],["Toucan","Rare"],["Otter","Rare"],["Meerkat","Rare"],["Capybara","Rare"],["Bat","Rare"],["Orca","Rare"],["Chameleon","Rare"],["Lion Cub","Rare"],["Black Panther","Rare"],["Axolotl","Rare"],["Corgi","Rare"],["Husky","Rare"],["Red Panda","Rare"],["Sea Otter","Rare"],["Gorilla","Rare"],["Bison","Rare"],["Warthog","Rare"],["Cheetah","Rare"],["Shark","Ultra-Rare"],["Albino Monkey","Ultra-Rare"],["Fennec Fox Pup","Ultra-Rare"],["Blue Dog","Ultra-Rare"],["Pink Cat","Ultra-Rare"],["Hot Doggo","Ultra-Rare"],["Bat Dragon","Ultra-Rare"],["Arctic Reindeer","Ultra-Rare"],["Tiger Cub","Ultra-Rare"],["Lava Dragon","Ultra-Rare"],["Dalmatian Pup","Ultra-Rare"],["Mini Bat","Ultra-Rare"],["Flamingo Chick","Ultra-Rare"],["Cryptid","Ultra-Rare"],["Diamond Ladybug","Ultra-Rare"],["Honey Badger","Ultra-Rare"],["Snow Owl","Ultra-Rare"],["Walrus","Ultra-Rare"],["Pelican","Ultra-Rare"],["Evil Unicorn","Ultra-Rare"],["Tree Frog","Ultra-Rare"],["Parrot","Ultra-Rare"],["Zombie Buffalo","Ultra-Rare"],["Scarab Beetle","Ultra-Rare"],["Pelican Pup","Ultra-Rare"],["Shadow Dragon","Legendary"],["Frost Dragon","Legendary"],["Giraffe Legend","Legendary"],["Crow Legend","Legendary"],["Owl Legend","Legendary"],["Unicorn","Legendary"],["Dragon","Legendary"],["Phoenix","Legendary"],["Griffin","Legendary"],["Turkey","Legendary"],["Golden Unicorn","Legendary"],["Bat Dragon Legend","Legendary"],["Diamond Albino Bat","Legendary"],["Evil Unicorn Legend","Legendary"],["Albino Wolpertinger","Legendary"],["Strawberry Shortcake Bat Dragon","Legendary"],["Reindeer","Legendary"],["Cow Legend","Legendary"],["Hedgehog Legend","Legendary"],["Lion Legend","Legendary"],["Parrot Legend","Legendary"],["Blazing Lion","Legendary"],["Golden Goose","Legendary"],["Crocodile Legend","Legendary"],["Sugar Glider","Legendary"],["Bees Knees","Legendary"],["Arctic Fox","Legendary"],["Flamingo Legend","Legendary"],["Peppermint Penguin","Legendary"],["Frost Fury","Legendary"],["Neon Phoenix","Legendary"],["Candy Cane Dragon","Legendary"],["Cerberus","Legendary"],["Gingerbread Dragon","Legendary"],["Ghost Dragon","Legendary"],["Dancing Dragon","Legendary"],["Hot Doggo Legend","Legendary"],["Dodo","Legendary"],["Robin Hood Fox","Legendary"],["Golden Panda","Legendary"],["Queen Bee","Legendary"],["Pixie Dragon","Legendary"],["Jackalope","Legendary"],["Kitsune","Legendary"],["Basilisk","Legendary"],["Elephant Legend","Legendary"],["Narwhal Legend","Legendary"],["Sphinx","Legendary"],["Pegasus","Legendary"],["Wyvern","Legendary"],["Dire Wolf","Legendary"],["Mimic","Legendary"],["Kraken","Legendary"],["Stingray","Legendary"],["Ladybug Legend","Legendary"],["Fairy Bat","Legendary"]];
+  var RARS=['All','Common','Uncommon','Rare','Ultra-Rare','Legendary'], BASE={"Common": 1, "Uncommon": 2, "Rare": 4, "Ultra-Rare": 8, "Legendary": 20}, OVR={}, rar='All'; BASE={"Common":.2,"Uncommon":.3,"Rare":.4,"Ultra-Rare":.6,"Legendary":.8,"Other":.3}; RARS.push('Other');
+  (function(){var D="Bat Dragon:5.675,Shadow Dragon:3.925,Giraffe:2.72,Frost Dragon:1.925,Owl:1.44,Parrot:1.16,Crow:1.07,Giant Panda:1.065,Balloon Unicorn:.99,African Wild Dog:.91,Haetae:.72,Evil Unicorn:.705,Cryptid:.67,Blazing Lion:.65,Amethyst Penguin:.58,Orchid Butterfly:.515,Hedgehog:.515,Dalmatian:.41,Mini Pig:.355,Arctic Reindeer:.3525,Goose:.32,Alpaca:.29,Cabbit:.285,Hot Doggo:.28,Strawberry Shortcake Bat Dragon:.275,Diamond Butterfly:.265,Cow:.255,Sugar Glider:.245,Peppermint Penguin:.24,Chocolate Chip Bat Dragon:.24,Mermicorn:.215,Monkey King:.195,Pelican:.185,Undead Jousting Horse:.185,Turtle:.1825,Jekyll Hydra:.18,Siamese Cat:.1775,Fairy Bat Dragon:.175,Candyfloss Chick:.15,Flamingo:.145,Kangaroo:.1375,Candicorn:.1225,Elephant:.1225,Albino Monkey:.1225,Bush Elephant:.115,Lion:.105,Crocodile:.105,Border Collie:.105,Strawberry Tortle:.095,Tilcayo:.09,Grim Dragon:.09,Shark Puppy:.09,Munchkin Cat:.0875,Blue Dog:.0825,Jellyfish:.0825,Werewolf:.08,Pig:.08,Caterpillar:.0775,Frost Unicorn:.0775,Black-Chested Pheasant:.0775,Winged Tiger:.0775,Sea Slug:.075,Moonbeam Peacock:.0725,Arctic Fox:.0725,Tortoiseshell Guinea Pig:.07,Frostbite Bear:.07,Emperor Gorilla:.0625,Royal Mistletroll:.0625,Strawberry Hatchlings:.0625,Mechapup:.06,Sugar Axolotl:.059,Tio De Nadal:.0575,Irish Water Spaniel:.0575,Pink Cat:.056,Giant Anteater:.0555,Cupid Dragon:.055,Pirate Ghost Capuchin Monkey:.0535,Strawberry Penguin:.053,Lion Cub:.052,Diamond Amazon:.0515,Papa Moose:.0505,Bald Eagle:.05,Vampire Dragon:.05,Caelum Cervi:.0465,Goat:.046,Midnight Dragon:.0455,Tortuga de la Isla:.0455,Silverback Gorilla:.045,Frost Fury:.045,Many Mackerel:.0435,Honey Badger:.0435,Tri-horned Treehopper:.0425,Sakura Spirit:.042,Fallow Deer:.042,Diamond Hummingbird:.04,Copycat:.04,Sheeeeep:.04,Giant Gold Scarab:.039,Matcha Cat:.0385,Zombie Buffalo:.0375,Shrew:.0375,Field Mouse:.0375,Ring-Tailed Lemur:.0375,Phantom Dragon:.035,Groundhog:.035,Nessie:.035,Glacier Moth:.0335,Owlbear:.0335,Rose Dragon:.033,Jester Dragon:.033,Meerkat:.033,Aurora Fox:.0325,Christmas Pudding Pup:.03,Diamond Albatross:.03,Hero Gibbon:.03,Glacier Kitsune:.029,Red Dutch Guinea Pig:.0285,Polar Bear:.028,Brown Bear:.028,Glormy Leo:.028,Happy Clam:.0265,Halloween White Ghost Dragon:.026,Hyena:.025,Jousting Horse:.025,Ballet Swan:.025,Arctic Dusk Dragon:.025,Puffin:.025,Pineapple Owl:.024,Dancing Dragon:.0235,Platypus:.0235,Hare:.0235,Purple Butterfly:.023,Moose Calf:.0225,Lava Dragon:.0225,Diamond King Penguin:.0215,Alley Cat:.021,Rainbow Dragon:.021,Cheetah:.02,Latte Kitsune:.02,Scorching Kaijunior:.019,Kookaburra:.0185,Majestic Pony:.018,Wood Pigeon:.0175,Diamond Hamster:.0175,Velocirooster:.0175,Ice Wolf:.0175,Queen Bee:.0155,Turkey:.014,Husky:.014,Lamb:.013,Cerberus:.013,Unicorn:.011,Phoenix:.0105,Shark:.0105,Dodo:.0105,Capybara:.01,Panda:.009,Reindeer:.008,Kitsune:.00675,Griffin:.00675,Dragon:.00425".split(',');D.forEach(function(s){var i=s.lastIndexOf(':'),n=s.slice(0,i),v=parseFloat(s.slice(i+1));OVR[n]={Regular:v/.014};if(!PETS.some(function(x){return x[0]===n;}))PETS.push([n,'Other']);});var G="0.0165=Leviathan,Snow Monkey,Candy Hare,Aestus,Haetyphoon,Flash Weasel,Ice Cream Hermit Crab;0.016=Albino Gorilla,Flaming Fox;0.0155=Tree Kangaroo,Lavender Dragon,Llama,Ice Golem,Frost Phoenix,Solaris;0.015=Glormy Hound,Naughty Mistletroll;0.014=Harp Seal,Lava Wolf,Golden Chow-Chow,Gaelic Fae,Royal Corgi;0.0135=Violet Butterfly;0.013=Swan,Chocolate Dutch Guinea Pig,Ninja Monkey,Moonbeam Butterfly,Corn Doggo,Slime;0.0125=Wooly Rhino,Yule Log Dog,Silly Duck,Golden Penguin,Leopard Shark;0.012=Mule,Astronaut Gorilla,Prismatic Butterfly;0.0115=Diamond Ladybug,Dragonfruit Fox,Chef Gorilla;0.011=2D Doggy,Ram,Zombie Wolf;0.0105=Lebkuchilla,Green Butterfly,French Bulldog,Golden Rat,Dango Penguins,Mini Schnauzer,German Shepherd,Vanilla Penguin,Chicken,Firefly;0.01=Pirate Hermit Crab,Goldhorn,Puffer Fish,Skele-Rex,Spinosaurus,Toy Monkey,Scarebear;0.0095=Kelp Captain,Volcanic Rhino,Black Widow,Wild Boar,White Sand Dollar,T-Rex,2D Kitty,Dire Stag,Capricorn,Ghost Bunny,Sushi Penguin;0.00925=Black Panther,Rhino,Gargoyle,Drake,Peacock,Cactus Friend,Octopus,Peahen,Axolotl,Golden Walrus,S'mores Raccoon,Red Sand Dollar;0.009=Naga Dragon,Peach Owl,Black Springer Spaniel,Apple Owl,Influencer Gibbon,Business Monkey,Kiwi,Shetland Pony Light Brown,Brown Springer Spaniel,Guardian Lion,Tuxedo Cat;0.0085=English Sheepdog,Catte,Water Rabbit,Yeti,Binturong,Snowy Fox,Royal Capuchin Monkey;0.008=Moon Rabbit,White Amazon,Ghost Dog,Golden Hummingbird,Super Saru,Hippogriff,Winged Horse,Evil Rock,Pretty Pony,Orange Butterfly,Lynx,Cuddly Candle,Snow Owl,Princess Capuchin Monkey,Gilded Snake,Mushroom Friend;0.00775=Burger Bear;0.0075=Snowball Pet,Dimorphodon,Robo Dog,Sunrise Duckling,Great Pyrenees,Golden Hamster,Golden King Penguin,Green-Chested Pheasant,Chocolate Chow-Chow,Golden Ladybug,Blue Betta Fish,Karate Gorilla,Maneki-Neko,Black Chow-Chow,Cake Friend,Seabed Creeper;0.007=Cobra,Berry Cool Cube,Frostbite Cub,Criosphinx,Baku,Golden Albatross,Mecha Meow,Candy Cane Snail,Hawk,Blue Ringed Octopus,Ranger Beaver,Red Squirrel,Billy Goat,Headless Horse,Kitty Bat,Amami Rabbit,King Bee,Emberlight,Squid,Chimera;0.00675=Castle Hermit Crab,Golden Jaguar,Black Macaque,Space Whale,Ash Zebra,Albino Bat,Kiwi Kiwi,Shiver Wolf,Tasmanian Devil,Winter Buck,Lunar Moon Bear,Scarecrow Crow,Chameleon,Flower Power Duckling,Happy Duckling,Pumpkin Friend,Slimingo,Bunny Swirl,Musk Ox,Pupcake;0.0065=Halloween Evil Dachshund,Striped Eggy,Pudding Cat,Golden Tortoise Beetle,Primal Kaijunior,Quokka,Coconut Friend,Highland Cow,Evil Chickatrice,Eggnog Dog,Priceless Shrimp,Pupcicle,Count Slothula,General Sheepdog,Shadow Dragon Ducky,Royal Palace Spaniel,Ice Moth Dragon,Leopard Cat,Giant Blue Scarab,Gecko,Sunglider,Pink Betta Fish,Horse,Diamond Unicorn,Rosy Maple Moth,Nautilus,Koala,Vermilion Butterfly,Tarsier,Indian Flying Fox,Moonlight Moth,Mr. Whiskerpips,Villain Gibbon,Chipmunk,Evil Basilisk,Glormy Dolphin,Fleur De Ice,Frostclaw,Kraken,Evil Chick,Irish Elk,Cow Calf,Dimension Drifter,Halloween Golden Mummy Cat,Toasty Red Panda,Canadian Goose,Hippo,Flaming Zebra,Merry Mistletroll;0.00625=Burning Bunny,Therapy Dog,St Bernard,Preppy Capuchin Monkey,Cassowary,Ostrich,Longhorn Cow,Elasmosaurus,Punk Pony,Partridge,Halloween White Skeleton Dog,Glyptodon,Scarecrow Cat,Rooster,Wolf,Sprout Snail,Sloth,Snowy Cookie,Hooray,Feesh,Mirai Moth,Chihuahua,Gingerbread Reindeer,Lunar Gold Tiger,Inmate Capuchin Monkey,Scarlet Butterfly,Summer Walrus,Frog,Nightmare Owl;0.006=Dracula Parrot,Love Bird,Tanuki,Toy Poodle,Komodo Dragon,Rice Cake Rabbit,Kage Crow,Seagull,Bauble Buddies,Seafoam Butterfly,Koi Carp,Pain au Chat,Angus Bull,Clownfish,Puptune,Strawberry Shortcake Ducky,Metal Ox,Sweetheart Rat,Fire Mare,Zodiac Minion Chick,Snowball Pug,Skunk,Clover Cow,Chick;0.0055=Kelp Hunter,Grave Owl,Fanghorn Tortoise,Praying Mantis,Christmas Spirit,Water Moon Bear,Wildfire Hawk,Malaysian Tapir,Ghostly Cat,Kappakid,Ghost Chick,Deathstalker Scorpion,Deinonychus,Lobster,Subzero Scorpion,Snow Leopard,Steppe Lion,Trapdoor Snail,Gingerbread Hare,Goldfish,Shetland Pony White,Sabertooth,Coyote,Spider Crab,Prism Snake,Starhopper,Magma Moose,Pine Marten,Hydra,Roadrunner,Wyvern,Bubblegeist,Vulture,Salamander,Ornate Horned Frog,Basilisk,Magma Snail,Bird of Paradise,Raccoon,Blossom Snake,Sea Angel,Nebula Snake,Peregrine Falcon,2021 Uplift Butterfly,Hummingbird,Singularity Pisces;0.005=Hamster,Eggnog Hare,Gingerbread Mouse,Tan Chow-Chow,Black Kite,Sasquatch,Dilophosaurus,Pterodactyl,Brown-Chested Pheasant,Ladybug,Rock Pigeon,Green Amazon,Clementine Owl,Mecha R4BBIT,Reindeer Dragon,Bloodhound,Warthog,Winter Doe,Undead Elk,Cute-A-Cabra,Officer Gibbon,Diamond Dragon,Cold Cube,Emu,Temple Friend,Peachick,Woolly Mammoth,Zombie Chick,Cozy Mistletroll,Singularity Beetle,Maine Coon,Seahorse,Choco Penguin,Ringmaster Gibbon,Momma Moose,Ermine,Red Fox,Indian Leopard,Quetzalcoatl,Nutcracker Squirrel,Red Crowned Crane,Firefighter Gibbon,King Penguin,Penguin,Rock,Narwhal,Lammergeier,Giant Black Scarab,Snowman,Ibex,Mongoose,Ankylosaurus,2022 Uplift Butterfly,Albatross,Australian Kelpie,Yellow Butterfly;0.00475=Manta Ray,Skelicorn,Glormy Crab,Golden Unicorn,Diamond Griffin,Merhorse,Halloween White Mummy Cat;0.0045=Easter Bunny,Stegosaurus,Frogspawn,Kelp Raider,Lunar White Tiger,Dugong,DJ Snooze,Monkey,Stray Cat Dragon,Mochi Meow,Dirty Ducky,Birthday Butterfly 2023,Sea Turtle,Liger,Toxic Kaijunior,Arctic Tern,Snowy Walrus,Fire Stallion,Thorny Devil,Floral Eggy,Old King Coal,Possum,Robin,Mistletroll,Ice Cube,Blue Jay,Dolphin,Chilling Spider,Cattuccino,Ibis,Slug,Golden Dragon,Lionfish,Electric Hornet,Three Blind Mice,Marabou Stork,Alicorn,Oryx,Bee,Skelebat,Chickatrice,Poison Dart Frog,Scarecrow Horse,Tealwood Monster,Lunar Ox,Woodpecker,Triceratops,Black Dog,Starmite;0.0043=Oakee Wizard,Huntsman Robin,Dark Choccybunny;0.00425=Arctic Hare,Golden Griffin,Weevil,Diamond Mahi Mahi,Snowshoe Hare,Cockroach,Dire Wolf,Blue Whale,Ancient Dragon,Dragonfly,Walrus,Purrowl;0.004=Ezo Flying Squirrel,Tarantula,Fossa,Classic Teapot,Winter Fawn,Persian Cat,Hammerhead Shark,Mrs. Whiskerpips,Urchin,Scarecrow,Kelp Crewmate,Dracula Fish,Emperor Shrimp,Moonpine,Zeopod,Kirin,Rhino Beetle,Dotted Eggy,Rodeo Bull,Hermit Crab,Gila Monster,Kaijunior,Yellow-Lipped Sea Krait,Rattlesnake,Red Cardinal,Banded Palm Civet,Birthday Butterfly 2024,Crab,Ghost,Gorilla,Orange Betta Fish,Bat,Halloween Blue Scorpion,Rat,Sea Skeleton Panda,Eel;0.00375=Black Moon Bear,Ground Sloth,Angelfish,Tawny Frogmouth,Velociraptor,Brachiosaurus,Ghost Wolf,Tasmanian Tiger,Dingo,Shetland Pony Dark Brown,Waffle Wyrm;0.0035=Frozen Penguin,Amber Butterfly,Ginger Cat,Bandicoot,Stingray,Mosquito,Piranha,Gumball Caterpillar,Borhyaena Gigantica,Frankenfeline,Bali Starling,Snowy Mammoth,Gingerbread Friend,Mole,Capuchin Monkey,Angler Fish,Armadillo,Pandaguin Glooptodog,Toucan,Kid Goat,Hopbop,Stitches,Boohoo,Sandfish,Sado Mole,Bobageist,Jumpscare,Bakeneko,Halloween Black Mummy Cat,Onza,Maleo Bird,Gibbon,Beluga Whale,Lunar Tiger,Garden Snake,Bullfrog,Black Marlin,Samoyed,Ox,Jumping Spider,Bluebottle Fly,Turtle Doves,Wolpertinger,Icy Porcupine,Angus Calf,Pomeranian,Wren,Show Pony,Orca,Ratatoskr,Island Tarsier,Starfish,Snorgle,Ehecatl,2025 Birthday Butterfly;0.00325=Bolt,Tree Sasquatch,Robot,Mummy Spider,Crimson Cape,River Otter,Little Lamb,Pink Dog,Blue Cat,Blue Butterfly,Flying Fish,Badger,Caramelgeist,Water Opossum,Snowy Bear,Pom Pom Lemming,Chanekeh,Pangolin,Black-Footed Ferret,Teddy Bear Friend,Clockwork Mouse,Shiba Inu,Thunderfisher,Patchy Bear,Shoebill,Red Panda,Corgi,Swordfish;0.0031=Shih Tzu,Beaver,Ms. Muffet,Ocelot,Tegu,Pinkypillar,Humbug,Budgie Witch,Princess Mare,Clumpty,Granny Wolf,Bunny,Donkey,Jacobin Pigeon,Aye Aye,Grinmoire,Tree Frog,Gold Mahi Mahi,Abyssinian Cat,Gummy Guana,Zebra,Unicorn Ducky,Glyptodon Ducky,Rubber Ducky,Chocolate Labrador,Muskrat,Japanese Snow Fairy,White Choccybunny,Milk Choccybunny,Orangutan,Jiggly Jerboa,Violet Friend,Cocoadile,Black Tiger,Mexican Wolf,Black Rhino,Sneak Weasel,Magpie,Kakapo,Galapagos Sea Lion,California Condor,Cherub Chipmunk,Fire Foal,Bison,2026 Birthday Butterfly,Sunflower Friend,Chestnut Glyptodon,Ruddy Duck,Forest Sprite,Storm Condor,Oakee Knight,Oakee,Ribbon Seal,Stygian Owl,Irish Setter,Rainbow Trout,Angus Cow,Red Panda Ducky,Nurse Shark,Gecko Ducky,Pilot Gull,Sheepdog Ducky,Clubtail Dragonfly;0.003=Buffalo,Puma,Camel,Snow Cat,Snow Puma,Poodle,Parakeet,Dog,Mouse,Fennec Fox,Mahi Mahi,Cat,Rabbit,Ant,Otter";G.split(';').forEach(function(g){var k=g.indexOf('='),v=parseFloat(g.slice(0,k));g.slice(k+1).split(',').forEach(function(n){OVR[n]={Regular:v/.014};if(!PETS.some(function(x){return x[0]===n;}))PETS.push([n,'Other']);});});var L="Bat Dragon,Shadow Dragon,Giraffe,Frost Dragon,Owl,Parrot,Crow,Giant Panda,Balloon Unicorn,Haetae,Evil Unicorn,Blazing Lion,Cryptid,Arctic Reindeer,Diamond Butterfly,Unicorn,Dragon,Phoenix,Griffin,Kitsune,Cerberus,Queen Bee,Turkey,Kangaroo,Albino Monkey,Frost Fury".split(',');PETS=PETS.filter(function(p){return OVR[p[0]];});PETS.forEach(function(p){p[1]=L.indexOf(p[0])>=0?'Legendary':p[0]==='African Wild Dog'?'Ultra-Rare':'Other';});})();
+  var ITEMS=[];
+  var sides={give:[],get:[]}, sideEls={}, MAX=18, curSel=document.getElementById('cur');
+  CURRENCIES.forEach(function(c){var o=document.createElement('option');o.value=c.id;o.textContent=c.label;curSel.appendChild(o);});
+  function cur(){return CURRENCIES[0];}
+  function fmt(n){return (Math.round(n*100)/100).toLocaleString('en-US',{maximumFractionDigits:2});}
+  function pv(p,f){
+    var o=OVR[p[0]]; if(!o)return null;
+    var key=(f.M?'M':f.N?'N':'')+(f.F?'F':'')+(f.R?'R':''); if(!key)key='Regular';
+    return typeof o[key]==='number'?o[key]:null;
+  }
+  function val(i){return pv(i.p,i.f)||0;}
+  function total(list){return list.reduce(function(s,i){return s+val(i);},0);}
+  function tag(f){return (f.M?'M':f.N?'N':'')+(f.F?'F':'')+(f.R?'R':'');}
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
+  function syncBar(box){
+    var g=box.querySelector('.grid'), tr=box.querySelector('.sbar'), th=tr.firstElementChild, H=tr.clientHeight-4;
+    if(g.scrollHeight<=g.clientHeight+1){th.style.height=H+'px'; th.style.top='2px'; th.style.opacity='.45'; return;}
+    var h=Math.max(28,H*g.clientHeight/g.scrollHeight);
+    th.style.opacity='1'; th.style.height=h+'px';
+    th.style.top=(2+(H-h)*g.scrollTop/(g.scrollHeight-g.clientHeight))+'px';
+  }
+  function setupBar(box){
+    var g=box.querySelector('.grid'), tr=box.querySelector('.sbar'), th=tr.firstElementChild;
+    g.addEventListener('scroll',function(){syncBar(box);});
+    th.addEventListener('pointerdown',function(e){
+      e.preventDefault(); th.setPointerCapture(e.pointerId);
+      var y0=e.clientY, s0=g.scrollTop;
+      function mv(ev){var H=tr.clientHeight-4, room=H-th.offsetHeight; if(room>0){g.scrollTop=s0+(ev.clientY-y0)*(g.scrollHeight-g.clientHeight)/room;}}
+      function up(){th.removeEventListener('pointermove',mv); th.removeEventListener('pointerup',up); th.removeEventListener('pointercancel',up);}
+      th.addEventListener('pointermove',mv); th.addEventListener('pointerup',up); th.addEventListener('pointercancel',up);
+    });
+    tr.addEventListener('pointerdown',function(e){
+      if(e.target!==tr){return;}
+      var r=tr.getBoundingClientRect();
+      g.scrollTop=(e.clientY-r.top)/r.height*(g.scrollHeight-g.clientHeight);
+    });
+    if(window.ResizeObserver){new ResizeObserver(function(){syncBar(box);}).observe(g);}
+  }
+  document.querySelectorAll('.side').forEach(function(s){sideEls[s.getAttribute('data-side')]=s; setupBar(s);});
+  var picker=document.getElementById('picker'), plist=document.getElementById('picklist'), pickKey=null, q=document.getElementById('psearch'), rt=document.getElementById('rtabs');
+  RARS.forEach(function(r){var b=el('button','rtab',r);b.type='button';b.setAttribute('aria-pressed',String(r===rar));b.addEventListener('click',function(){rar=r;[].forEach.call(rt.children,function(x){x.setAttribute('aria-pressed',String(x.textContent===r));});list();});rt.appendChild(b);});
+  q.addEventListener('input',list);
+  function closePicker(){picker.hidden=true; pickKey=null;}
+  function list(){
+    plist.textContent=''; var t=q.value.trim().toLowerCase(), shown=0;
+    var Z={R:0,F:0,N:0,M:0};
+    PETS.slice().sort(function(a,b){return (pv(b,Z)||0)-(pv(a,Z)||0);}).forEach(function(p){
+      if((rar!=='All'&&p[1]!==rar)||(t&&p[0].toLowerCase().indexOf(t)<0)||shown>=150)return; shown++;
+      var f={R:0,F:0,N:0,M:0}, card=el('div','pcard'), top=el('div','top'), v=el('span','pv'), row=el('div','vbtns');
+      var nm=el('span','pn',p[0]); top.appendChild(nm); top.appendChild(el('span','rar',p[1]));
+      function upd(){var x=pv(p,f);v.textContent=x==null?'n/a':fmt(x);}
+      ['R','F','N','M'].forEach(function(k){
+        var b=el('button','vb '+k,k); b.type='button'; b.setAttribute('aria-pressed','false');
+        b.setAttribute('aria-label',{R:'Can ride',F:'Can fly',N:'Neon',M:'Mega neon'}[k]);
+        b.addEventListener('click',function(){
+          var on=!f[k]; f[k]=on?1:0;
+          if(on&&k==='N'){f.M=0;} if(on&&k==='M'){f.N=0;}
+          [].forEach.call(row.querySelectorAll('.vb'),function(x){x.setAttribute('aria-pressed',String(!!f[x.textContent]));}); upd();
+        });
+        row.appendChild(b);
+      });
+      var add=el('button','addp','Add'); add.type='button';
+      add.addEventListener('click',function(){var k=pickKey; if(sides[k].length<MAX){sides[k].push({p:p,f:{R:f.R,F:f.F,N:f.N,M:f.M}});} closePicker(); render(); var g=sideEls[k].querySelector('.grid'); g.scrollTop=Math.max(0,Math.floor(sides[k].length/3)-1)*72;});
+      row.appendChild(add); row.appendChild(v); v.style.cssText='align-self:center;margin-left:8px'; upd();
+      card.appendChild(top); card.appendChild(row); plist.appendChild(card);
+    });
+    if(!shown)plist.appendChild(el('p','empty','Nothing found.'));
+  }
+  function openPicker(key){pickKey=key; list(); picker.hidden=false; q.focus();}
+  document.getElementById('pickclose').addEventListener('click',closePicker);
+  picker.addEventListener('click',function(e){if(e.target===picker)closePicker();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!picker.hidden)closePicker();});
+  function render(){
+    var c=cur();
+    Object.keys(sides).forEach(function(key){
+      var box=sideEls[key], grid=box.querySelector('.grid'), st=grid.scrollTop; grid.textContent='';
+      for(var n=0;n<MAX;n++){
+        var i=sides[key][n], s;
+        if(i===undefined){
+          if(n===sides[key].length){
+            s=el('button','slot empty plus','+'); s.type='button'; s.setAttribute('aria-label','Add pet');
+            s.addEventListener('click',function(){openPicker(key);});
+          } else {s=el('div','slot empty');}
+        }
+        else{
+          s=el('button','slot full'); s.type='button'; s.setAttribute('aria-label','Remove '+i.p[0]);
+          s.appendChild(el('span','sn',i.p[0])); s.appendChild(el('span','sv',(tag(i.f)?tag(i.f)+' · ':'')+(pv(i.p,i.f)==null?'n/a':fmt(val(i)))));
+          (function(idx){s.addEventListener('click',function(){sides[key].splice(idx,1);render();});})(n);
+        }
+        grid.appendChild(s);
+      }
+      grid.scrollTop=st; syncBar(box);
+      box.querySelector('.cnt').textContent=sides[key].length+'/'+MAX;
+      box.querySelector('.total').textContent='Total: '+fmt(total(sides[key]))+' '+c.label;
+    });
+    var d=total(sides.get)-total(sides.give), v=document.getElementById('verdict'), t, s2, cls='verdict';
+    if(!sides.give.length&&!sides.get.length){t='WIN / LOSE'; s2='Add items to see the result.'; cls+=' idle';}
+    else if(Math.abs(d)<1e-9){t='EVEN'; s2='Both sides are equal.'; cls+=' idle';}
+    else if(d>0){t='WIN +'+fmt(d); s2=c.label; cls+=' win';}
+    else{t='LOSE \u2212'+fmt(-d); s2=c.label; cls+=' lose';}
+    v.className=cls; v.textContent=''; v.appendChild(el('div','vt',t)); v.appendChild(el('div','vs',s2));
+  }
+  
+  document.getElementById('clear').addEventListener('click',function(){sides.give=[];sides.get=[];render();});
+  render();
+  try{fetch('data.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
+    if(!j||!j.pets)return;
+    PETS=j.pets.map(function(p){var o={};Object.keys(p.variants).forEach(function(k){o[k]=p.variants[k]/.014;});OVR[p.name]=o;return [p.name,p.rarity||'Other'];});
+    list();render();
+  }).catch(function(){});}catch(e){}
+
+  document.getElementById('theme').addEventListener('click',function(){
+    var r=document.documentElement, light=getComputedStyle(r).colorScheme.indexOf('light')===0;
+    r.setAttribute('data-theme',light?'dark':'light');
+  });
+})();
+</script>
+</body>
+</html>
